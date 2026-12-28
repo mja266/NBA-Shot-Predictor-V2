@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: nba-shot-predictor-mja266
+    runtime: static
+    buildCommand: node verify.cjs
+    staticPublishPath: ./dist
+    autoDeployTrigger: commit
