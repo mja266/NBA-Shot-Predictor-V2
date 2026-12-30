@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/NBA-Shot-Predictor-V2/NBA-Shot-Predictor-Web/" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NBA Shot Predictor</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="17" fill="#ffce38" />
+            <g
+              fill="none"
+              stroke="#121314"
+              stroke-width="2"
+              transform="rotate(-30 18 18)"
+            >
+              <path d="M1 18H35M18 1V35M6 6Q22 18 6 30M30 6Q14 18 30 30" />
+            </g></svg
+          >NBA <span>Shot Predictor</span>
+        </div>
+        <nav id="nav"></nav>
+        <a href="classic.html" class="classic">Classic view ↗</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="loading">Loading 2024–25 shot data…</div>
+      <div id="app" hidden>
+        <div class="title">
+          <div>
+            <div class="eyebrow">
+              <i></i> 2024–25 SEASON &nbsp; / &nbsp; 183,717 SHOTS
+            </div>
+            <h1 id="headline"></h1>
+          </div>
+          <button id="share">⤴ &nbsp; Share shot</button>
+        </div>
+        <div id="layout">
+          <aside class="card pad" id="controls">
+            <h2>Shot setup</h2>
+            <label for="team">Team</label
+            ><select id="team"></select>
+            <label for="player">Player</label
+            ><input id="player" list="names" autocomplete="off" /><datalist
+              id="names"
+            ></datalist>
+            <div class="pair">
+              <div>
+                <label for="period">Period</label
+                ><select id="period">
+                  <option value="1">Q1</option>
+                  <option value="2">Q2</option>
+                  <option value="3">Q3</option>
+                  <option value="4" selected>Q4</option>
+                  <option value="5">OT</option>
+                  <option value="6">2OT</option>
+                </select>
+              </div>
+              <div>
+                <label for="time">Time left</label
+                ><input id="time" value="2:00" maxlength="5" />
+              </div>
+            </div>
+            <hr />
+            <div class="row">
+              <h3>Location</h3>
+              <button class="link" id="reset">Reset</button>
+            </div>
+            <div id="presets"></div>
+            <button class="link" id="best">Find best preset by points</button
+            ><small id="bestNote" aria-live="polite"></small>
+            <details>
+              <summary>Coordinates in feet</summary>
+              <div class="pair">
+                <div>
+                  <label for="x">X · from left</label
+                  ><input type="number" id="x" min="0" max="50" step="any" />
+                </div>
+                <div>
+                  <label for="y">Y · from top</label
+                  ><input type="number" id="y" min="0" max="47" step="any" />
+                </div>
+              </div>
+            </details>
+            <button class="primary" id="predict">Predict shot &nbsp; →</button>
+            <div id="error" role="alert"></div>
+          </aside>
+          <div id="view"></div>
+        </div>
+        <footer>
+          NBA Shot Predictor &nbsp; / &nbsp; 2024–25 sample &nbsp; · &nbsp;
+          1,029 games &nbsp; · &nbsp; 564 players
+          <button class="link" id="about">Data &amp; methodology ↗</button>
+        </footer>
+      </div>
+    </main>
+    <script src="data.js"></script>
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
